@@ -66,44 +66,80 @@ button {
     
 <div style="margin-top:20px;">
     <input id="message"
-        placeholder="Ask JARVIS anything..."
-        style="width:90%;padding:14px;box-sizing:border-box;">
+       
+<div style="text-align:center;margin-top:30px;">
+    <h2>VOICE CONTROL</h2>
+    <p id="voiceStatus">JARVIS IS READY</p>
 
-    <div style="margin-top:15px;">
-        <button type="button" onclick="sendMessage()">
-            SEND
-        </button>
+    <button onclick="startListening()"
+      style="font-size:24px;padding:22px 35px;border-radius:50%;background:#00d9ff;border:0;">
+      🎤
+    </button>
 
-        <button type="button" onclick="startListening()">
-            🎤
-        </button>
-    </div>
+    <p id="heard">Tap the microphone to speak</p>
 </div>
 
 <script>
-function sendMessage() {
-    const input = document.getElementById("message");
-    const chat = document.getElementById("chat");
-    const question = input.value.trim();
-
-    if (!question) return;
-
-    const userMessage = document.createElement("p");
-    userMessage.textContent = "YOU: " + question;
-    chat.appendChild(userMessage);
-
-    const reply = document.createElement("p");
-    reply.textContent =
-        "JARVIS: My AI brain is not connected yet.";
-    chat.appendChild(reply);
-
-    input.value = "";
+function speak(text) {
+    const voice = new SpeechSynthesisUtterance(text);
+    voice.rate = 1;
+    voice.pitch = 0.85;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(voice);
 }
 
 function startListening() {
-    alert("Voice input is coming soon!");
+    const Recognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    if (!Recognition) {
+        document.getElementById("voiceStatus").textContent =
+            "VOICE RECOGNITION NOT SUPPORTED";
+        return;
+    }
+
+    const recognition = new Recognition();
+    recognition.lang = "en-US";
+    recognition.continuous = false;
+
+    document.getElementById("voiceStatus").textContent =
+        "LISTENING...";
+
+    recognition.onresult = function(event) {
+        const question =
+            event.results[0][0].transcript;
+
+        document.getElementById("heard").textContent =
+            "YOU: " + question;
+
+        const answer =
+            "I heard you say " + question +
+            ". My AI brain is being connected.";
+
+        document.getElementById("voiceStatus").textContent =
+            "JARVIS ONLINE";
+
+        speak(answer);
+    };
+
+    recognition.onerror = function() {
+        document.getElementById("voiceStatus").textContent =
+            "MICROPHONE ERROR";
+    };
+
+    recognition.onend = function() {
+        if (document.getElementById("voiceStatus").textContent
+            === "LISTENING...") {
+            document.getElementById("voiceStatus").textContent =
+                "JARVIS IS READY";
+        }
+    };
+
+    recognition.start();
 }
 </script>
 
 </body>
 </html>
+
