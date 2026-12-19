@@ -63,9 +63,7 @@ button {
         <p>JARVIS: Hello. How can I help you?</p>
     </div>
 
-    <input id="message" placeholder="Ask JARVIS anything...">
-
-    <button onclick="sendMessage()">SEND</button>
+    <input id="message" 
     <button onclick="startListening()">🎤</button>
 
 </body>
@@ -76,7 +74,7 @@ function sendMessage() {
 
     const question = input.value.trim();
 
-    if (!question) return;
+    if <button type="button" onclick="alert('JARVIS button works!')">SEND</button>(!question) return;
 
     const userMessage = document.createElement("p");
     userMessage.textContent = "YOU: " + question;
