@@ -69,4 +69,25 @@ button {
     <button onclick="startListening()">🎤</button>
 
 </body>
+<script>
+function sendMessage() {
+    const input = document.getElementById("message");
+    const chat = document.getElementById("chat");
+
+    const question = input.value.trim();
+
+    if (!question) return;
+
+    const userMessage = document.createElement("p");
+    userMessage.textContent = "YOU: " + question;
+    chat.appendChild(userMessage);
+
+    const reply = document.createElement("p");
+    reply.textContent =
+        "JARVIS: My AI brain is not connected yet.";
+    chat.appendChild(reply);
+
+    input.value = "";
+}
+        </script>    
 </html>
