@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JARVIS AI</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: #020914;
+    color: #00d9ff;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+h1 {
+    font-size: 36px;
+    letter-spacing: 7px;
+    text-shadow: 0 0 15px #00d9ff;
+}
+
+#status { color: #00ff99; }
+
+.circle {
+    width: 180px;
+    height: 180px;
+    border: 4px solid #00d9ff;
+    border-radius: 50%;
+    margin: 40px auto;
+    box-shadow: 0 0 25px #00d9ff,
+    inset 0 0 25px #00d9ff;
+}
+
+button {
+    background: transparent;
+    border: 2px solid #00d9ff;
+    color: #00d9ff;
+    padding: 15px 20px;
+    border-radius: 30px;
+    margin: 8px;
+    font-size: 15px;
+}
+
+#response {
+    color: white;
+    line-height: 1.7;
+    margin: 25px auto;
+    max-width: 400px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>J.A.R.V.I.S</h1>
+<p id="status">SYSTEM OFFLINE</p>
+<div class="circle"></div>
+
+<button id="activate">ACTIVATE JARVIS</button>
+<button id="listen">🎙️ SPEAK TO JARVIS</button>
+
+<p id="response">Awaiting instructions...</p>
+
+<script>
+const status = document.getElementById("status");
+const response = document.getElementById("response");
+
+function speak(message) {
+    response.textContent = message;
+    speechSynthesis.cancel();
+
+    const voice = new SpeechSynthesisUtterance(message);
+    voice.rate = 0.9;
+    voice.pitch = 0.7;
+    voice.volume = 1;
+
+    speechSynthesis.speak(voice);
+}
+
+document.getElementById("activate").onclick = () => {
+    status.textContent = "SYSTEM ONLINE";
+    speak("Good morning. JARVIS 2.0 is online. Systems ready.");
+};
+
+const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+if (SpeechRecognition) {
+    const recognition = new SpeechRecognition();
+
+    recognition.lang = "en-US";
+    recognition.continuous = false;
+
+    document.getElementById("listen").onclick = () => {
+        status.textContent = "LISTENING...";
+        recognition.start();
+    };
+
+    recognition.onresult = (event) => {
+        const command =
+            event.results[0][0].transcript.toLowerCase();
+
+        if (command.includes("hello") ||
+            command.includes("hi jarvis")) {
+            speak("Hello! How can I help you today?");
+        }
+        else if (command.includes("your name")) {
+            speak("My name is JARVIS, your personal assistant.");
+        }
+        else if (command.includes("who made you")) {
+            speak("I was created by my human developer.");
+        }
+        else if (command.includes("time")) {
+            speak("The time is " + new Date().toLocaleTimeString());
+        }
+        else if (command.includes("date") ||
+                 command.includes("today")) {
+            speak("Today is " + new Date().toDateString());
+        }
+        else if (command.includes("joke")) {
+            speak("Why did the computer go to the doctor? Because it had a virus!");
+        }
+        else if (command.includes("youtube")) {
+            speak("Opening YouTube.");
+            window.open("https://www.youtube.com", "_blank");
+        }
+        else if (command.includes("how are you")) {
+            speak("I am functioning perfectly. Thank you for asking.");
+        }
+        else if (command.includes("thank you")) {
+            speak("You're welcome. Always happy to assist.");
+        }
+        else if (command.includes("help")) {
+            speak("Ask me for the time, date, a joke, or YouTube.");
+        }
+        else if (command.includes("goodbye")) {
+            speak("Goodbye. JARVIS standing by.");
+        }
+        else {
+            speak("I heard you, but I don't know that command yet.");
+        }
+
+        status.textContent = "SYSTEM ONLINE";
+    };
+
+    recognition.onerror = () => {
+        status.textContent = "VOICE ERROR";
+        response.textContent = "Please try speaking again.";
+    };
+
+    recognition.onend = () => {
+        if (status.textContent === "LISTENING...") {
+            status.textContent = "SYSTEM ONLINE";
+        }
+    };
+
+} else {
+    document.getElementById("listen").onclick = () => {
+        response.textContent = "Voice recognition is not supported.";
+    };
+}
+</script>
+
+</body>
+</html>
