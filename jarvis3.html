@@ -113,10 +113,7 @@ function startListening() {
         document.getElementById("heard").textContent =
             "YOU: " + question;
 
-        const answer =
-            "I heard you say " + question +
-            ". My AI brain is being connected.";
-
+        const answer = getAnswer(question);
         document.getElementById("voiceStatus").textContent =
             "JARVIS ONLINE";
 
@@ -138,6 +135,43 @@ function startListening() {
 
     recognition.start();
 }
+ function getAnswer(question) {
+    const q = question.toLowerCase();
+
+    if (q.includes("hello") || q.includes("hi")) {
+        return "Hello sir. JARVIS is online.";
+    }
+
+    if (q.includes("your name")) {
+        return "I am JARVIS, your personal assistant.";
+    }
+
+    if (q.includes("who created you")) {
+        return "I was created by my developer.";
+    }
+
+    if (q.includes("time")) {
+        return "The time is " + new Date().toLocaleTimeString();
+    }
+
+    if (q.includes("date")) {
+        return "Today is " + new Date().toDateString();
+    }
+
+    if (q.includes("joke")) {
+        return "Why did the computer go to the doctor? It had a virus!";
+    }
+
+    if (q.includes("how are you")) {
+        return "I am functioning perfectly, sir.";
+    }
+
+    if (q.includes("help")) {
+        return "You can ask me for the time, date, or a joke.";
+    }
+
+    return "I don't know that command yet, sir.";
+ }   
 </script>
 
 </body>
